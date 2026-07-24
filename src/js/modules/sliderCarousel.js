@@ -1,7 +1,6 @@
 import Swiper from 'swiper'
 import 'swiper/css'
-import { Navigation } from 'swiper/modules';
-// import 'swiper/css/navigation';
+import { Navigation } from 'swiper/modules'
 
 const sliderCarousel = (swiperClass, countSlides, navigationClass, spaceBetween) => {
 	const swiper = new Swiper(swiperClass, {
@@ -23,7 +22,6 @@ const sliderCarousel = (swiperClass, countSlides, navigationClass, spaceBetween)
 			},
 		},
 	})
-	console.log(swiper)
 }
 
 export default sliderCarousel

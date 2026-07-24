@@ -239,7 +239,7 @@ input.error {
 }
 #navigation-fixed {
   min-height: 60px;
-  margin: -80px 0 0 0;
+  margin: -60px 0 0 0;
   border: 0;
   background-color: #fff;
 }
@@ -1506,6 +1506,15 @@ input.error {
   padding-left: 0;
 }
 
+@media only screen and (min-width: 1200px) {
+	.container {
+		max-width: 1340px;
+	}
+	.navbar-header {
+		display: none;
+	}
+}
+
 @media only screen and (min-width: 992px) {
   ::-webkit-resizer {
     background-image: url("");
@@ -1601,7 +1610,7 @@ input.error {
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%)!important;
   z-index: 9999;
 }
 
@@ -1638,6 +1647,7 @@ input.error {
 }
 
 .overlay {
+	z-index: 9998;
   display: none;
   position: fixed;
   top: 0;

@@ -25,7 +25,6 @@ const animateModal = (timing, draw, duration) => {
 		return animationId
 	}
 
-	// Функции для easing (законы изменения анимации)
 	const timingFunctions = {
 		// Линейная анимация
 		linear: (timeFraction) => timeFraction,
@@ -57,60 +56,45 @@ const animateModal = (timing, draw, duration) => {
 
 	const clearForm = (modalElement, options = {}) => {
     if (!modalElement) {
-        console.warn('⚠️ modalElement не передан для очистки');
         return;
     }
 
     const { clearHidden = false, preserveSubject = false } = options;
 
-    // Находим все формы внутри модального окна
     const forms = modalElement.querySelectorAll('form');
     
     if (forms.length === 0) {
-        console.log('ℹ️ В модальном окне не найдено форм для очистки');
         return;
     }
 
     forms.forEach(form => {
-        // Очищаем все поля ввода
         const inputs = form.querySelectorAll('input, textarea, select');
         inputs.forEach(input => {
-            // Пропускаем скрытые поля, если не указано иное
             if (input.type === 'hidden' && !clearHidden) return;
             
-            // Пропускаем кнопки
             if (input.type === 'submit' || input.type === 'button' || input.type === 'reset') return;
             
-            // Сохраняем значение subject, если нужно
             if (preserveSubject && input.name === 'subject') {
-                // Сохраняем значение, но не очищаем
                 return;
             }
 
-						// Очищаем значение
             input.value = '';
             
-            // Сбрасываем стили ошибок
             input.style.borderColor = '';
             input.style.boxShadow = '';
             input.style.borderRadius = '';
             
-            // Убираем классы ошибок
             input.classList.remove('error', 'is-invalid', 'is-valid');
             
-            // Убираем атрибуты состояния валидации
             input.removeAttribute('aria-invalid');
             input.removeAttribute('aria-describedby');
             
-            // Если это select, сбрасываем на первый пункт
             if (input.tagName === 'SELECT') {
                 input.selectedIndex = 0;
-                // Триггерим событие change для обновления связанных элементов
                 const event = new Event('change', { bubbles: true });
                 input.dispatchEvent(event);
             }
 
-						// Сбрасываем дата-атрибуты
             if (input.dataset) {
                 Object.keys(input.dataset).forEach(key => {
                     if (key.startsWith('clean') || key.startsWith('original')) {
@@ -120,32 +104,26 @@ const animateModal = (timing, draw, duration) => {
             }
         });
         
-        // Удаляем все сообщения об ошибках внутри формы
         const errors = form.querySelectorAll('.field-error, .general-error, .help-block.error, .form-status, .invalid-feedback, .valid-feedback');
         errors.forEach(error => {
             error.remove();
         });
 
-				// Удаляем статусные блоки
         const statusBlocks = form.querySelectorAll('.form-status');
         statusBlocks.forEach(block => {
             block.remove();
         });
         
-        // Сбрасываем валидацию
         form.classList.remove('was-validated', 'has-error', 'has-success');
         form.noValidate = true;
         
-        // Удаляем атрибуты состояния формы
         form.removeAttribute('data-submitted');
         form.removeAttribute('data-valid');
     });
     
-    // Удаляем все общие ошибки за пределами форм
     const generalErrors = modalElement.querySelectorAll('.general-error, .alert-danger, .alert-success');
 
 		generalErrors.forEach(error => {
-        // Удаляем только если это сообщение об ошибке, а не системное уведомление
         if (error.classList.contains('general-error') || 
             (error.classList.contains('alert') && error.textContent.includes('ошибка'))) {
             error.remove();
@@ -162,32 +140,25 @@ const animateModal = (timing, draw, duration) => {
         }
     });
     
-    // Сбрасываем атрибуты данных на модальном окне
     modalElement.removeAttribute('data-has-errors');
     modalElement.removeAttribute('data-submitted');
     
-    console.log('🧹 Форма успешно очищена от ошибок и данных');
 }
 
 const clearFormById = (formId, options = {}) => {
     const form = document.getElementById(formId);
     if (!form) {
-        console.warn(`⚠️ Форма с ID "${formId}" не найдена`);
         return;
     }
     
-    // Создаем временный контейнер для формы, чтобы использовать clearForm
     const wrapper = document.createElement('div');
     form.parentNode.insertBefore(wrapper, form);
     wrapper.appendChild(form);
     
     clearForm(wrapper, options);
     
-    // Возвращаем форму на место
     wrapper.parentNode.insertBefore(form, wrapper);
     wrapper.remove();
-    
-    console.log(`🧹 Форма "${formId}" очищена`);
 }
 
 const hasFormErrors = (modalElement) => {
@@ -213,7 +184,6 @@ const highlightErrors = (modalElement) => {
     });
 }
 
-// Экспортируем все функции
 export { 
     animateModal, 
     timingFunctions, 

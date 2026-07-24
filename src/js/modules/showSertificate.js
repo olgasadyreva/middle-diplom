@@ -14,7 +14,7 @@ const showSertificate = () => {
 		}
 	}
 
-	const openSertificate = (link) => {
+	const openSertificate = link => {
 		closeSertificate()
 
 		const popup = document.createElement('div')
@@ -34,7 +34,7 @@ const showSertificate = () => {
 		document.body.style.overflow = 'hidden'
 	}
 
-	sectionDocuments.addEventListener('click', (e) => {
+	sectionDocuments.addEventListener('click', e => {
 		const link = e.target.closest('.sertificate-document')
 
 		if (!link) {
@@ -45,12 +45,11 @@ const showSertificate = () => {
 		openSertificate(link)
 	})
 
-	document.addEventListener('keydown', (e) => {
+	document.addEventListener('keydown', e => {
 		if (e.key === 'Escape') {
 			closeSertificate()
 		}
 	})
-
 }
 
 export default showSertificate

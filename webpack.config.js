@@ -28,10 +28,10 @@ module.exports = {
 				{ from: 'src/index.html', to: 'index.html' },
 				{ from: 'src/balkony.html', to: 'balkony.html' },
 				{ from: 'src/kuhni.html', to: 'kuhni.html' },
-				{ 
-          from: 'src/css',
-          to: 'css'
-        },
+				{
+					from: 'src/css',
+					to: 'css',
+				},
 				{ from: 'src/images', to: 'images' },
 				{ from: 'src/assets/fonts', to: 'fonts' },
 				{ from: 'src/robots.txt', to: 'robots.txt' },
@@ -75,5 +75,5 @@ module.exports = {
 				},
 			},
 		],
-	},
+	}
 }

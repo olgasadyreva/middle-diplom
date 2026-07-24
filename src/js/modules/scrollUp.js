@@ -28,8 +28,7 @@ const scrollUp = () => {
 		const firstScreen = document.getElementById('offer')
 		if (!firstScreen) return
 
-		const blockOffset = firstScreen.getBoundingClientRect().top + firstScreen.getBoundingClientRect().height + 160;
-		console.log(blockOffset);
+		const blockOffset = firstScreen.getBoundingClientRect().top + firstScreen.getBoundingClientRect().height + 160
 		const scrollTop = window.pageYOffset || document.documentElement.scrollTop
 
 		if (scrollTop >= blockOffset) {
