@@ -9,11 +9,11 @@
 // import '../robots.txt';
 
 import timer from './modules/timer'
-import menu from './modules/menu'
+// import menu from './modules/menu'
 import modal from './modules/modal'
-import modalOrder from './modules/modalOrder'
+// import modalOrder from './modules/modalOrder'
 import calc from './modules/calc'
-import tabs from './modules/tabs'
+// import tabs from './modules/tabs'
 import slider from './modules/slider'
 import sliderCarousel from './modules/sliderCarousel'
 import sendForm from './modules/sendForm'
